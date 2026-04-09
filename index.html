@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund - Solicitação de Reembolso</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <main class="container">
+        <header class="logo">
+            <i class="ph ph-arrows-clockwise"></i>
+            <span>refund</span>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="card form-section">
+                <h1>Solicitação de reembolso</h1>
+                <p>Informe os dados da despesa para solicitar reembolso. A despesa será analisada e reembolsada em até 30 dias.</p>
+                
+                <form id="expense-form">
+                    <div class="input-group">
+                        <label for="title">TÍTULO DA DESPESA</label>
+                        <input type="text" id="title" required placeholder="Ex: Almoço com cliente">
+                    </div>
+
+                    <div class="row">
+                        <div class="input-group flex-1">
+                            <label for="category">CATEGORIA</label>
+                            <select id="category" required>
+                                <option value="" disabled selected>Selecione</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Hospedagem">Hospedagem</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Serviços">Serviços</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <div class="input-group flex-1">
+                            <label for="amount">VALOR</label>
+                            <input type="number" id="amount" step="0.01" min="0.01" required placeholder="0,00">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Adicionar despesa</button>
+                </form>
+            </section>
+
+            <section class="card list-section">
+                <header class="list-header">
+                    <div class="list-title">
+                        <h2>Minhas solicitações</h2>
+                        <span id="expense-count" class="badge">0 DESPESAS</span>
+                    </div>
+                    <div class="list-total">
+                        <span id="total-amount">R$ 0,00</span>
+                    </div>
+                </header>
+
+                <ul id="expense-list" class="expense-list">
+                    </ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
