@@ -217,9 +217,45 @@ body {
     padding: 0.5rem;
 }
 
-/* Responsividade: Telas menores que 768px */
-@media (max-width: 768px) {
+/* =========================================
+   RESPONSIVIDADE 
+   ========================================= */
+
+/* Telas médias (Tablets) */
+@media (max-width: 860px) {
     .content-wrapper {
         grid-template-columns: 1fr; /* Muda para 1 coluna empilhada */
+        gap: 1.5rem;
+    }
+    
+    .card {
+        padding: 1.5rem; /* Reduz um pouco o espaçamento interno */
+    }
+}
+
+/* Telas pequenas (Smartphones) */
+@media (max-width: 480px) {
+    body {
+        padding: 1rem 0.5rem; /* Reduz a margem lateral da tela */
+    }
+
+    .card {
+        padding: 1.25rem; /* Reduz ainda mais o padding no celular */
+    }
+
+    .row {
+        flex-direction: column; /* Coloca os inputs lado a lado um embaixo do outro */
+        gap: 0; 
+    }
+
+    /* Ajuste para o cabeçalho da lista não quebrar em telas estreitas */
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    #total-amount {
+        align-self: flex-end; /* Mantém o valor alinhado à direita na quebra */
     }
 }
